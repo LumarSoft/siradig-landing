@@ -1,0 +1,46 @@
+# SiRADIG assistant · landing
+
+Static landing page for the SiRADIG deductions assistant. "Borrador" is a working name and may change. Plain HTML, CSS and JavaScript: no framework, no build step, no external requests.
+
+## Run
+
+```bash
+npm start
+```
+
+Serves the folder at http://127.0.0.1:4173.
+
+```bash
+npm test
+```
+
+Runs the calculator tests. They reproduce the three worked cases of the phase 1 report and the published salary floors.
+
+## Files
+
+| File | What it holds |
+|---|---|
+| `index.html` | All the copy and structure |
+| `styles.css` | All styles, mobile first |
+| `js/tables-2026.js` | ARCA figures for the 2026 annual settlement, with sources |
+| `js/calc.js` | The estimate, as pure functions |
+| `js/page.js` | Calculator UI, the 170-box comparison, scroll reveal, waitlist form |
+| `fonts/` | Archivo and Chivo Mono (SIL Open Font License), self-hosted |
+
+`../vista-previa-landing.html` is a generated single-file copy for sharing a preview. Do not edit it.
+
+## Switches
+
+- **Launch state:** `data-state` on `<html>` in `index.html`. `prelaunch` shows the waitlist; `launched` shows the start button.
+- **Price:** written once, in the pricing section of `index.html`.
+- **Waitlist destination:** `data-endpoint` on the `#waitlist` form. While it is empty the form stores nothing and says so.
+
+## Before publishing
+
+- [ ] An accountant validates `js/tables-2026.js` and `js/calc.js`. Open points: education cap global or per child, the base of the 5% health-plan cap, and the interpolated contribution cap.
+- [ ] Remove `<meta name="robots" content="noindex">` once the calculator is validated.
+- [ ] Decide where waitlist emails are stored and set `data-endpoint`.
+- [ ] Set the contact email (search for `class="pending"`).
+- [ ] Create the legal pages linked from the footer (search for `data-pending`).
+- [ ] Confirm the opening date and the price shown.
+- [ ] Confirm "five fields per invoice" by logging into SiRADIG.

@@ -1,0 +1,10 @@
+{
+  "name": "siradig-landing",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Landing page for the SiRADIG deductions assistant",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}

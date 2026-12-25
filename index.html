@@ -1,0 +1,448 @@
+<!doctype html>
+<!-- data-state: "prelaunch" shows the waitlist; "launched" shows the start button. -->
+<html lang="es-AR" data-state="prelaunch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borrador · Tus deducciones de Ganancias, listas para cargar</title>
+<meta name="description" content="Subí tus facturas de alquiler, prepaga, colegio y personal de casa. Las leemos, las ordenamos y te mostramos cuánto pagarías de menos de Ganancias. Sin pedirte la clave fiscal.">
+<!-- Keep out of search engines until an accountant validates the calculator. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<p class="notice only-prelaunch">Abrimos en febrero de 2027. Hoy ya podés usar la calculadora.</p>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#inicio" aria-label="Borrador, inicio"><span class="brand-mark" aria-hidden="true"></span>Borrador</a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#limites">Lo que no hacemos</a>
+      <a href="#precio">Precio</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-accent btn-sm" href="#calculadora">Hacer la cuenta</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1. Portada -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="tag">Ganancias · período 2026 · vence el 31 de marzo</p>
+        <h1><span class="soft">Nosotros lo dejamos en borrador.</span> Vos lo presentás.</h1>
+        <p class="lead">Subí las facturas de alquiler, prepaga, colegio y personal de casa. Las leemos, las ordenamos y te mostramos cuánto pagarías de menos de Ganancias. Nunca te pedimos la clave fiscal.</p>
+        <div class="actions">
+          <a class="btn btn-dark" href="#calculadora">Hacer la cuenta</a>
+          <a class="btn btn-light" href="#como-funciona">Cómo funciona</a>
+        </div>
+        <p class="fine">Gratis y sin registrarte. Tarda un minuto.</p>
+        <p class="fine fine-soft">Para quienes trabajan en relación de dependencia y ven "Impuesto a las Ganancias" en el recibo.</p>
+      </div>
+
+      <figure class="hero-visual panel" data-animate aria-label="Ejemplo: una factura de alquiler y los tres datos que Borrador lee de ella">
+        <div class="doc">
+          <div class="doc-head">
+            <span class="mono">Factura C · 00003-00001284</span>
+            <span class="chip">Ejemplo</span>
+          </div>
+          <dl class="doc-rows">
+            <div><dt>Quién la emitió</dt><dd><span class="hl" style="--d:.3s">CUIT XX-XXXXXXXX-X</span></dd></div>
+            <div><dt>La fecha</dt><dd><span class="hl" style="--d:1s">05/03/2026</span></dd></div>
+            <div><dt>El total</dt><dd><span class="hl" style="--d:1.7s">$ 900.000</span></dd></div>
+          </dl>
+          <div class="doc-foot">
+            <span class="qr" aria-hidden="true"></span>
+            <span class="reveal mono" style="--d:2.4s">Leído del QR</span>
+          </div>
+        </div>
+        <div class="float-card reveal" style="--d:3s">
+          <span class="mono">Alquiler · marzo</span>
+          <b>$ 900.000</b>
+          <span class="status">Listo para revisar</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Calculadora -->
+  <section class="section" id="calculadora">
+    <div class="container">
+      <header class="section-head center">
+        <h2>Primero, la cuenta. <span class="soft">Después decidís.</span></h2>
+        <p class="lead">Poné tu sueldo y tus gastos. Te mostramos una estimación y cómo llegamos a ella.</p>
+      </header>
+
+      <div class="calc">
+        <form class="calc-form" id="calc-form" novalidate>
+          <div class="presets">
+            <span class="presets-label" id="presets-label">O probá con un ejemplo:</span>
+            <div class="presets-row" role="group" aria-labelledby="presets-label">
+              <button type="button" class="pill" data-preset="a" aria-pressed="true">Alquilo y pago prepaga</button>
+              <button type="button" class="pill" data-preset="b" aria-pressed="false">Dos hijos, colegio y empleada</button>
+              <button type="button" class="pill" data-preset="c" aria-pressed="false">Sueldo alto</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-gross">Tu sueldo bruto por mes</label>
+            <p class="help" id="h-gross">El de arriba del recibo, antes de los descuentos.</p>
+            <div class="money"><span aria-hidden="true">$</span><input id="f-gross" data-money inputmode="numeric" autocomplete="off" aria-describedby="h-gross" value="4.200.000"></div>
+          </div>
+
+          <div class="field-row">
+            <fieldset class="field">
+              <legend>¿Tenés cónyuge a cargo?</legend>
+              <p class="help">Cuenta si sus ingresos del año no superan $6.019.671.</p>
+              <div class="choice">
+                <label><input type="radio" name="spouse" value="no" checked><span>No</span></label>
+                <label><input type="radio" name="spouse" value="si"><span>Sí</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="f-children">Hijos menores de 18 a tu cargo</label>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="Un hijo menos">−</button>
+                <input id="f-children" inputmode="numeric" value="0" aria-live="polite">
+                <button type="button" data-step="1" aria-label="Un hijo más">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-rent">Alquiler que pagás por mes</label>
+            <div class="money"><span aria-hidden="true">$</span><input id="f-rent" data-money inputmode="numeric" autocomplete="off" value="900.000"></div>
+            <label class="check" id="owner-row"><input type="checkbox" id="f-not-owner" checked><span>No soy dueño de ningún inmueble, ni en parte</span></label>
+          </div>
+
+          <div class="field">
+            <label for="f-health">Prepaga que pagás de tu bolsillo, por mes</label>
+            <p class="help" id="h-health">Sin contar lo que ya te descuentan del sueldo.</p>
+            <div class="money"><span aria-hidden="true">$</span><input id="f-health" data-money inputmode="numeric" autocomplete="off" aria-describedby="h-health" value="150.000"></div>
+          </div>
+
+          <div class="field">
+            <label for="f-education">Colegio, jardín o universidad de tus hijos, por mes</label>
+            <div class="money"><span aria-hidden="true">$</span><input id="f-education" data-money inputmode="numeric" autocomplete="off" value=""></div>
+          </div>
+
+          <div class="field">
+            <label for="f-domestic">Sueldo y aportes de quien trabaja en tu casa, por mes</label>
+            <div class="money"><span aria-hidden="true">$</span><input id="f-domestic" data-money inputmode="numeric" autocomplete="off" value=""></div>
+          </div>
+        </form>
+
+        <!-- The markup below is the worked example A. page.js re-renders it on every change. -->
+        <div class="calc-result panel" id="calc-result" aria-live="polite">
+          <div class="result-card">
+            <p class="result-top"><span class="chip" id="r-example">Ejemplo</span></p>
+            <div id="r-body">
+              <p class="result-line">Pagarías unos <span class="result-number"><span class="hl is-on" id="r-number">$627.617</span></span> menos por año.</p>
+              <p class="result-sub">Son unos $52.300 por mes.</p>
+              <p class="result-when">Lo verías en el recibo de abril o mayo, cuando tu empleador hace la liquidación anual.</p>
+              <table class="breakdown">
+                <thead><tr><th scope="col">Gasto</th><th scope="col">Pagaste en el año</th><th scope="col">Se puede restar</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Alquiler</th><td>$10.800.000</td><td>$4.320.000 <small>el 40%</small></td></tr>
+                  <tr><th scope="row">Prepaga</th><td>$1.800.000</td><td>$1.800.000</td></tr>
+                </tbody>
+              </table>
+              <details class="steps">
+                <summary>Mirá la cuenta</summary>
+                <ol>
+                  <li><span>Sueldo bruto del año, con aguinaldo</span><b>$54.600.000</b></li>
+                  <li><span>Aportes (17%, con tope)</span><b>− $9.120.019</b></li>
+                  <li><span>Deducciones que ya te aplica tu empleador</span><b>− $37.823.602</b></li>
+                  <li><span>Impuesto sin cargar nada</span><b>$704.436</b></li>
+                  <li><span>Gastos que se restan</span><b>− $6.120.000</b></li>
+                  <li><span>Impuesto cargando tus gastos</span><b>$76.819</b></li>
+                  <li class="total"><span>Diferencia</span><b>$627.617</b></li>
+                </ol>
+              </details>
+            </div>
+            <a class="btn btn-dark btn-block only-prelaunch" href="#cierre">Avisame cuando abra</a>
+            <a class="btn btn-dark btn-block only-launched" href="#cierre">Hacerlo con mis facturas</a>
+          </div>
+          <p class="note">Es una estimación. Usa las tablas que ARCA publicó para 2026 y supone que cobraste el mismo sueldo todo el año. La cuenta final la hace tu empleador.</p>
+          <p class="note">Si alguno de estos gastos ya lo cargaste en SiRADIG, ese ahorro ya lo tenés.</p>
+        </div>
+      </div>
+      <noscript><p class="note center">La calculadora necesita JavaScript. Lo que ves es el ejemplo "Alquilo y pago prepaga".</p></noscript>
+    </div>
+  </section>
+
+  <!-- 3. El trámite -->
+  <section class="section section-tint" id="tramite">
+    <div class="container split">
+      <header class="section-head">
+        <h2>SiRADIG no es difícil. <span class="soft">Es largo.</span></h2>
+        <p class="lead">SiRADIG es el formulario de ARCA donde le avisás a tu empleador qué gastos tuviste, para que te retenga menos Ganancias. El problema es que se carga factura por factura, a mano.</p>
+        <p class="lead">Por cada una te pide quién la emitió, la fecha, el tipo, el número y el monto.</p>
+      </header>
+
+      <div class="grid-piece" id="grid-piece" data-mode="manual">
+        <div class="segmented" role="group" aria-label="Comparar">
+          <button type="button" data-mode="manual" aria-pressed="true">A mano</button>
+          <button type="button" data-mode="borrador" aria-pressed="false">Con Borrador</button>
+        </div>
+        <div class="groups" aria-hidden="true">
+          <div class="group"><p class="mono">Alquiler · 12 facturas</p><div class="cells" data-rows="12"></div></div>
+          <div class="group"><p class="mono">Prepaga · 12 facturas</p><div class="cells" data-rows="12"></div></div>
+          <div class="group"><p class="mono">Colegio · 10 facturas</p><div class="cells" data-rows="10"></div></div>
+        </div>
+        <p class="grid-count" id="grid-count" aria-live="polite">170 casilleros vacíos.</p>
+        <p class="note">Ejemplo: 12 facturas de alquiler, 12 de la prepaga y 10 del colegio son 34 facturas. A cinco datos cada una, 170 casilleros.</p>
+      </div>
+    </div>
+    <div class="container">
+      <p class="closing">Con Borrador siguen siendo 170 datos. <span class="soft">La diferencia es que ya están leídos, revisados y en el orden en que el formulario los pide.</span></p>
+    </div>
+  </section>
+
+  <!-- 4. Cómo funciona -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <header class="section-head center">
+        <h2>Cuatro pasos. <span class="soft">Dos son nuestros y dos son tuyos.</span></h2>
+      </header>
+      <ol class="steps-grid panel">
+        <li class="step">
+          <span class="who who-you">Vos</span>
+          <h3>Subís tus facturas.</h3>
+          <p>Una foto, un PDF o varios juntos. Desde el celular o la computadora.</p>
+          <div class="mini" aria-hidden="true">
+            <span class="file">alquiler-marzo.pdf</span>
+            <span class="file">prepaga.jpg</span>
+            <span class="file file-more">+ 32</span>
+          </div>
+        </li>
+        <li class="step">
+          <span class="who who-us">Nosotros</span>
+          <h3>Las leemos y hacemos la cuenta.</h3>
+          <p>Sacamos los datos de cada factura y la ubicamos en su rubro. Lo que no se lee bien, te lo marcamos para que lo mires. Hasta acá es gratis.</p>
+          <div class="mini" aria-hidden="true">
+            <span class="row"><span>Total</span><span class="hl is-on">$ 900.000</span></span>
+            <span class="row"><span>Fecha</span><span class="warn">Revisalo</span></span>
+          </div>
+        </li>
+        <li class="step">
+          <span class="who who-us">Nosotros</span>
+          <h3>Te dejamos todo en orden.</h3>
+          <p>Cada dato en el orden en que SiRADIG lo pide, con un botón para copiarlo.</p>
+          <div class="mini" aria-hidden="true">
+            <span class="row"><span class="mono">00003-00001284</span><span class="copy">Copiar</span></span>
+            <span class="row"><span class="mono">05/03/2026</span><span class="copy">Copiar</span></span>
+          </div>
+        </li>
+        <li class="step">
+          <span class="who who-you">Vos</span>
+          <h3>Revisás, cargás y presentás.</h3>
+          <p>Entrás a ARCA como siempre, pegás los datos y enviás el formulario cuando estés conforme.</p>
+          <div class="mini" aria-hidden="true">
+            <span class="row"><span>En borrador</span><span class="status">34 de 34</span></span>
+            <span class="row"><span>Presentar</span><span class="you-do">Lo hacés vos</span></span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Lo que no hacemos -->
+  <section class="section" id="limites">
+    <div class="container split split-top">
+      <header class="section-head sticky-head">
+        <h2>Tres cosas que no hacemos.</h2>
+        <p class="lead">Son límites, no letra chica. De ellos depende que puedas confiar en esto.</p>
+      </header>
+      <div>
+        <ol class="limits">
+          <li>
+            <span class="mono">01</span>
+            <div>
+              <h3>No te pedimos la clave fiscal.</h3>
+              <p>Ni ahora ni después. A ARCA entrás vos, desde tu navegador. Si alguien te pide la clave en nombre de Borrador, no somos nosotros.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">02</span>
+            <div>
+              <h3>No te decimos qué te conviene deducir.</h3>
+              <p>No somos contadores y no damos asesoramiento impositivo. Mostramos las reglas que publica ARCA y hacemos la cuenta. Si tu caso tiene dudas, consultá a un profesional.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">03</span>
+            <div>
+              <h3>No presentamos nada por vos.</h3>
+              <p>Todo queda en borrador. El formulario lo revisás y lo enviás vos.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="asides">
+          <div class="aside">
+            <h3>No somos ARCA.</h3>
+            <p>Borrador es una herramienta independiente, hecha por Lumarsoft. No tiene relación con ARCA.</p>
+          </div>
+          <div class="aside">
+            <h3>Qué pasa con tus facturas.</h3>
+            <p>Las usamos para leer los datos y hacer tu cuenta, y para nada más. La lectura la hace un servicio de inteligencia artificial que funciona fuera de Argentina; te pedimos permiso antes de la primera factura. Algunas facturas dicen cosas de tu salud o de tu familia, y las tratamos como datos sensibles. Borrás todo cuando quieras, con un botón.</p>
+          </div>
+          <div class="aside">
+            <h3>Si leemos algo mal.</h3>
+            <p>Puede pasar. Por eso cada dato dice de dónde salió y no avanzás sin revisarlo. Lo que presentás es tu declaración: mirala antes de enviarla.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Qué carga y qué no -->
+  <section class="section section-tint" id="alcance">
+    <div class="container">
+      <header class="section-head center">
+        <h2>Qué carga <span class="soft">y qué no.</span></h2>
+      </header>
+      <div class="scope">
+        <div class="scope-col scope-yes">
+          <h3>Sí, para el período 2026</h3>
+          <ul>
+            <li>Alquiler de tu vivienda</li>
+            <li>Prepaga</li>
+            <li>Colegio, jardín o universidad de tus hijos</li>
+            <li>Personal de casas particulares</li>
+          </ul>
+        </div>
+        <div class="scope-col scope-no">
+          <h3>Todavía no</h3>
+          <ul>
+            <li>Honorarios médicos</li>
+            <li>Percepciones por consumos en dólares</li>
+            <li>Cargas de familia</li>
+            <li>Indumentaria y equipamiento</li>
+            <li>Seguros, donaciones y créditos hipotecarios</li>
+            <li>Jubilaciones</li>
+            <li>Años anteriores a 2026</li>
+          </ul>
+        </div>
+      </div>
+      <p class="closing center">Si lo tuyo está en la segunda lista, <span class="soft">todavía no te servimos.</span></p>
+    </div>
+  </section>
+
+  <!-- 7. Precio -->
+  <section class="section" id="precio">
+    <div class="container">
+      <header class="section-head center">
+        <h2>Un pago. <span class="soft">Un período.</span></h2>
+      </header>
+      <div class="plans">
+        <div class="plan">
+          <p class="mono">Gratis</p>
+          <p class="price">$0</p>
+          <p class="price-sub">Sin registrarte para calcular.</p>
+          <ul>
+            <li>La calculadora</li>
+            <li>La lectura de tus facturas</li>
+            <li>Tu número, con la cuenta completa</li>
+          </ul>
+        </div>
+        <div class="plan plan-main">
+          <p class="mono">Con el pago</p>
+          <p class="price">$30.000</p>
+          <p class="price-sub">Una sola vez, por todo el período 2026.</p>
+          <ul>
+            <li>Todos tus datos en orden para cargar, con botón de copiar</li>
+            <li>Los controles antes de presentar</li>
+            <li>Tu carpeta de respaldo para descargar</li>
+            <li>Las correcciones que necesites hasta que cierre el período</li>
+          </ul>
+          <a class="btn btn-dark btn-block" href="#cierre"><span class="only-prelaunch">Avisame cuando abra</span><span class="only-launched">Empezar con mis facturas</span></a>
+        </div>
+      </div>
+      <ul class="plan-notes">
+        <li>Pagás recién después de ver tu número.</li>
+        <li>No es una suscripción y no se renueva sola.</li>
+        <li>Si te arrepentís, tenés diez días para pedir la devolución.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Preguntas -->
+  <section class="section section-tint" id="preguntas">
+    <div class="container split split-top">
+      <header class="section-head sticky-head">
+        <h2>Las preguntas <span class="soft">incómodas.</span></h2>
+      </header>
+      <div class="faq">
+        <details><summary>¿Esto tiene algo que ver con ARCA?</summary><p>No. Borrador es una herramienta independiente. No está asociada a ARCA ni autorizada por ARCA.</p></details>
+        <details><summary>¿Por qué no me piden la clave fiscal?</summary><p>Porque no la necesitamos. Nosotros preparamos los datos; a ARCA entrás vos.</p></details>
+        <details><summary>¿En qué se diferencia de otros servicios?</summary><p>Algunos te piden que les delegues servicios de ARCA para entrar en tu nombre. Nosotros no entramos a ARCA.</p></details>
+        <details><summary>¿Es lo mismo que ir a un contador?</summary><p>No. Un contador te asesora sobre tu caso. Borrador ordena tus facturas y hace una cuenta con reglas publicadas.</p></details>
+        <details><summary>¿La estimación es exacta?</summary><p>No. Es una cuenta hecha con las tablas de ARCA y los datos que nos das. La definitiva la hace tu empleador.</p></details>
+        <details><summary>¿Cuándo veo la diferencia?</summary><p>En el recibo de abril o mayo, con la liquidación anual. No es una devolución inmediata.</p></details>
+        <details><summary>¿Y si ya cargué algo en SiRADIG?</summary><p>Lo que ya cargaste, ya cuenta. Borrador te sirve para lo que te falta.</p></details>
+        <details><summary>¿Funciona desde el celular?</summary><p>Subir las facturas, revisarlas y ver tu número, sí. Para pasar los datos a SiRADIG vas a estar más cómodo en una computadora.</p></details>
+        <details><summary>¿Mis facturas pasan por inteligencia artificial?</summary><p>Sí, para leerlas. El servicio funciona fuera de Argentina y te pedimos permiso antes. Podés borrar todo cuando quieras.</p></details>
+        <details><summary>¿Qué pasa si no llego al 31 de marzo?</summary><p>Después de esa fecha ya no se puede informar lo de 2026 por SiRADIG. Existe otro camino, con una declaración jurada propia, que Borrador no cubre.</p></details>
+        <details><summary>¿Quién hace Borrador?</summary><p>Lumarsoft, un equipo de desarrolladores de Argentina. Nos escribís a <span class="pending">mail a definir</span>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Cierre -->
+  <section class="section closing-section" id="cierre">
+    <div class="container center">
+      <h2><span class="soft">Vence el 31 de marzo.</span> Dejalo en borrador antes.</h2>
+
+      <div class="only-prelaunch">
+        <p class="lead">Abrimos en febrero. Dejá tu mail y te avisamos ese día.</p>
+        <!-- data-endpoint is empty on purpose: where the list is stored is still to be decided. -->
+        <form class="waitlist" id="waitlist" data-endpoint="" novalidate>
+          <label class="sr-only" for="f-email">Tu mail</label>
+          <input id="f-email" type="email" name="email" placeholder="tu@mail.com" autocomplete="email" required>
+          <button class="btn btn-dark" type="submit">Avisame cuando abra</button>
+        </form>
+        <p class="waitlist-msg" id="waitlist-msg" role="status"></p>
+        <p class="fine">Usamos tu mail solo para ese aviso. Te das de baja con un clic.</p>
+      </div>
+
+      <div class="only-launched">
+        <a class="btn btn-dark btn-lg" href="#">Empezar con mis facturas</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 10. Pie -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <p class="footer-lead">Borrador es una herramienta de Lumarsoft. No está asociada a ARCA.</p>
+        <p class="footer-fine">Las cifras de esta página son estimaciones hechas con las tablas de ARCA para el período 2026.</p>
+      </div>
+      <nav class="footer-links" aria-label="Legales">
+        <a href="#" data-pending>Términos</a>
+        <a href="#" data-pending>Privacidad</a>
+        <a href="#" data-pending>Botón de arrepentimiento</a>
+        <a href="#" data-pending>Botón de baja</a>
+        <a href="#" data-pending>Contacto</a>
+      </nav>
+    </div>
+    <p class="wordmark" aria-hidden="true">Borrador</p>
+  </div>
+</footer>
+
+<script src="js/tables-2026.js" defer></script>
+<script src="js/calc.js" defer></script>
+<script src="js/page.js" defer></script>
+</body>
+</html>

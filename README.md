@@ -31,7 +31,7 @@ Runs the calculator tests. They reproduce the three worked cases of the phase 1 
 
 - **Launch state:** `data-state` on `<html>` in `index.html`. `prelaunch` shows the waitlist; `launched` shows the start button.
 - **Price:** written once, in the pricing section of `index.html`.
-- **Waitlist destination:** `data-endpoint` on the `#waitlist` form. It points to the inner app, which stores the emails and only accepts the address set in its `LANDING_ORIGIN` variable: if the landing moves to another domain, change it there too. While `data-endpoint` is empty the form stores nothing and says so.
+- **Waitlist destination:** `data-endpoint` on the `#waitlist` form. It points to the inner app, which stores the emails and only accepts the address set in its `LANDING_ORIGIN` variable: if the landing moves to another domain, change it there too. "Salir de la lista" uses the same field and address to take an email off the list. While `data-endpoint` is empty the form stores nothing and says so.
 
 ## Before opening to the public
 

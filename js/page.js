@@ -223,8 +223,7 @@
   if (waitlist) {
     var message = $('waitlist-msg');
     var say = function (text, kind) { message.textContent = text; message.className = 'waitlist-msg ' + (kind || ''); };
-    waitlist.addEventListener('submit', function (e) {
-      e.preventDefault();
+    var send = function (method, done, failed) {
       var email = waitlist.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Revisá el mail: parece incompleto.', 'is-pending'); waitlist.email.focus(); return; }
       var endpoint = waitlist.dataset.endpoint;
@@ -234,9 +233,17 @@
         return;
       }
       say('Enviando…');
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
-        .then(function (res) { if (!res.ok) throw new Error(String(res.status)); say('Listo. Te avisamos el día que abra.', 'is-ok'); waitlist.reset(); })
-        .catch(function () { say('No pudimos guardar tu mail. Probá de nuevo en un rato.', 'is-pending'); });
+      fetch(endpoint, { method: method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+        .then(function (res) { if (!res.ok) throw new Error(String(res.status)); say(done, 'is-ok'); waitlist.reset(); })
+        .catch(function () { say(failed, 'is-pending'); });
+    };
+    waitlist.addEventListener('submit', function (e) {
+      e.preventDefault();
+      send('POST', 'Listo. Te avisamos el día que abra.', 'No pudimos guardar tu mail. Probá de nuevo en un rato.');
+    });
+    // The answer is the same for an address that was not there, so it does not reveal who is on the list.
+    $('waitlist-leave').addEventListener('click', function () {
+      send('DELETE', 'Listo. Si tu mail estaba en la lista, ya lo borramos.', 'No pudimos borrar tu mail. Probá de nuevo en un rato.');
     });
   }
 

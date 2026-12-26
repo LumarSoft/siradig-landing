@@ -293,7 +293,7 @@
           </div>
           <div class="aside">
             <h3>Qué pasa con tus facturas.</h3>
-            <p>Las usamos para leer los datos y hacer tu cuenta, y para nada más. La lectura la hace un servicio de inteligencia artificial que funciona fuera de Argentina; te pedimos permiso antes de la primera factura. Algunas facturas dicen cosas de tu salud o de tu familia, y las tratamos como datos sensibles. Borrás todo cuando quieras, con un botón.</p>
+            <p>Las usamos para leer los datos y hacer tu cuenta, y para nada más. Los datos salen del código QR de cada factura, sin inteligencia artificial. Las guardamos cifradas, en servidores que pueden estar fuera de Argentina; te pedimos permiso antes de la primera. Algunas facturas dicen cosas de tu salud o de tu familia, y las tratamos como datos sensibles. Borrás todo cuando quieras, con un botón.</p>
           </div>
           <div class="aside">
             <h3>Si leemos algo mal.</h3>
@@ -390,7 +390,7 @@
         <details><summary>¿Cuándo veo la diferencia?</summary><p>En el recibo de abril o mayo, con la liquidación anual. No es una devolución inmediata.</p></details>
         <details><summary>¿Y si ya cargué algo en SiRADIG?</summary><p>Lo que ya cargaste, ya cuenta. Borrador te sirve para lo que te falta.</p></details>
         <details><summary>¿Funciona desde el celular?</summary><p>Subir las facturas, revisarlas y ver tu número, sí. Para pasar los datos a SiRADIG vas a estar más cómodo en una computadora.</p></details>
-        <details><summary>¿Mis facturas pasan por inteligencia artificial?</summary><p>Sí, para leerlas. El servicio funciona fuera de Argentina y te pedimos permiso antes. Podés borrar todo cuando quieras.</p></details>
+        <details><summary>¿Mis facturas pasan por inteligencia artificial?</summary><p>No. Leemos el código QR que traen las facturas electrónicas. Si un papel no tiene QR, los datos los completás vos. Si algún día eso cambia, te pedimos permiso antes.</p></details>
         <details><summary>¿Qué pasa si no llego al 31 de marzo?</summary><p>Después de esa fecha ya no se puede informar lo de 2026 por SiRADIG. Existe otro camino, con una declaración jurada propia, que Borrador no cubre.</p></details>
         <details><summary>¿Quién hace Borrador?</summary><p>Lumarsoft, un equipo de desarrolladores de Argentina. Nos escribís a <span class="pending">mail a definir</span>.</p></details>
       </div>
@@ -404,8 +404,8 @@
 
       <div class="only-prelaunch">
         <p class="lead">Abrimos en febrero. Dejá tu mail y te avisamos ese día.</p>
-        <!-- data-endpoint is empty on purpose: where the list is stored is still to be decided. -->
-        <form class="waitlist" id="waitlist" data-endpoint="" novalidate>
+        <!-- The inner app stores the list. It only accepts this site's address (LANDING_ORIGIN on its server). -->
+        <form class="waitlist" id="waitlist" data-endpoint="https://siradig.lumarsoft.com/api/lista-de-espera" novalidate>
           <label class="sr-only" for="f-email">Tu mail</label>
           <input id="f-email" type="email" name="email" placeholder="tu@mail.com" autocomplete="email" required>
           <button class="btn btn-dark" type="submit">Avisame cuando abra</button>

@@ -31,7 +31,7 @@ Runs the calculator tests. They reproduce the three worked cases of the phase 1 
 
 - **Launch state:** `data-state` on `<html>` in `index.html`. `prelaunch` shows the waitlist; `launched` shows the start button.
 - **Price:** written once, in the pricing section of `index.html`.
-- **Waitlist destination:** `data-endpoint` on the `#waitlist` form. While it is empty the form stores nothing and says so.
+- **Waitlist destination:** `data-endpoint` on the `#waitlist` form. It points to the inner app, which stores the emails and only accepts the address set in its `LANDING_ORIGIN` variable: if the landing moves to another domain, change it there too. While `data-endpoint` is empty the form stores nothing and says so.
 
 ## Before opening to the public
 
@@ -39,7 +39,6 @@ The page is online on Vercel, hidden from search engines and in `prelaunch` stat
 
 - [ ] An accountant validates `js/tables-2026.js` and `js/calc.js`. Open points: education cap global or per child, the base of the 5% health-plan cap, and the interpolated contribution cap.
 - [ ] Remove `<meta name="robots" content="noindex">` once the calculator is validated.
-- [ ] Decide where waitlist emails are stored and set `data-endpoint`.
 - [ ] Set the contact email (search for `class="pending"`).
 - [ ] Create the legal pages linked from the footer (search for `data-pending`).
 - [ ] Confirm the opening date and the price shown.
